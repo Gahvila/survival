@@ -13,6 +13,7 @@ import net.gahvila.survival.Events.JoinEvent;
 import net.gahvila.survival.Events.PlayerDeath;
 import net.gahvila.survival.Events.QuitEvent;
 import net.gahvila.survival.Features.ElytraReplacer;
+import net.gahvila.survival.Features.HoneyFly;
 import net.gahvila.survival.Features.NoPunchDamage;
 import net.gahvila.survival.Features.RegionBorderVisualizer;
 import net.gahvila.survival.Homes.HomeCommands;
@@ -44,7 +45,7 @@ public class survival extends JavaPlugin implements Listener {
     private HomeManager homeManager;
     private DrtpManager drtpManager;
     private CrashClaim crashClaim;
-
+    private HoneyFly honeyFly;
 
     @Override
     public void onEnable() {
@@ -87,9 +88,11 @@ public class survival extends JavaPlugin implements Listener {
         registerListeners(new WeatherVoteListener());
 
 
+        honeyFly = new HoneyFly(this);
+        
         //register events
         registerListeners(new PlayerDeath(teleportManager), new JoinEvent(), new QuitEvent(),
-                new WarpEvents(warpManager, warpApplicationManager), new Pets(), new HomeEvents(homeManager), new NoPunchDamage(), new ElytraReplacer());
+                new WarpEvents(warpManager, warpApplicationManager), new Pets(), new HomeEvents(homeManager), new NoPunchDamage(), new ElytraReplacer(), honeyFly);
 
         //fix reload argh
         for (Player player : Bukkit.getOnlinePlayers()) {
@@ -115,6 +118,9 @@ public class survival extends JavaPlugin implements Listener {
             drtpManager.saveData();
         }
         homeManager.homes.clear();
+        if (honeyFly != null) {
+            honeyFly.cleanupAll();
+        }
     }
 
     //main class helpers

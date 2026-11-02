@@ -5,7 +5,7 @@ import kotlin.toString
 plugins {
     java
     `maven-publish`
-    id("com.gradleup.shadow") version "8.3.5"
+    id("com.gradleup.shadow") version "9.4.1"
 }
 
 val propsFile = file("gradle.properties")
@@ -27,7 +27,7 @@ extra["generatedVersion"] = generatedVersion
 group = "net.gahvila"
 version = generatedVersion
 description = "survival"
-java.sourceCompatibility = JavaVersion.VERSION_21
+java.sourceCompatibility = JavaVersion.VERSION_25
 
 repositories {
     mavenLocal()
@@ -43,9 +43,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.237-stable")
 
-    compileOnly("net.gahvila:gahvilacore:2.3-SNAPSHOT")
+    compileOnly("net.gahvila:gahvilacore:3.0-SNAPSHOT")
     compileOnly ("me.clip:placeholderapi:2.11.6")
     compileOnly ("net.luckperms:api:5.4")
     compileOnly("net.crashcraft:crashclaim:1.0.44")
@@ -54,9 +54,9 @@ dependencies {
     implementation("com.github.simplix-softworks:simplixstorage:3.2.7")
 
     //commandapi
-    implementation("dev.jorel:commandapi-paper-shade:11.1.0")
-    compileOnly("dev.jorel:commandapi-annotations:11.1.0")
-    annotationProcessor("dev.jorel:commandapi-annotations:11.1.0")
+    implementation("dev.jorel:commandapi-paper-shade:12.2.0-SNAPSHOT")
+    compileOnly("dev.jorel:commandapi-annotations:12.2.0-SNAPSHOT")
+    annotationProcessor("dev.jorel:commandapi-annotations:12.2.0-SNAPSHOT")
 }
 
 publishing {
@@ -84,7 +84,7 @@ tasks {
 
     java {
         toolchain {
-            languageVersion.set(JavaLanguageVersion.of(21))
+            languageVersion.set(JavaLanguageVersion.of(25))
         }
     }
 

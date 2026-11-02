@@ -1,13 +1,13 @@
 package net.gahvila.survival.Homes;
 
-import cz.koca2000.nbs4j.Song;
 import dev.jorel.commandapi.CommandAPICommand;
 import dev.jorel.commandapi.arguments.*;
-import net.gahvila.gahvilacore.nbsminecraft.NBSAPI;
-import net.gahvila.gahvilacore.nbsminecraft.platform.bukkit.player.BukkitSongPlayer;
-import net.gahvila.gahvilacore.nbsminecraft.player.SongPlayer;
-import net.gahvila.gahvilacore.nbsminecraft.player.emitter.GlobalSoundEmitter;
-import net.gahvila.gahvilacore.nbsminecraft.utils.AudioListener;
+import net.gahvila.gahvilacore.Music.engine.NBSAPI;
+import net.gahvila.gahvilacore.Music.engine.model.Song;
+import net.gahvila.gahvilacore.Music.engine.player.AudioListener;
+import net.gahvila.gahvilacore.Music.engine.player.BukkitSongPlayer;
+import net.gahvila.gahvilacore.Music.engine.player.SongPlayer;
+import net.gahvila.gahvilacore.Music.engine.player.emitter.GlobalSoundEmitter;
 import net.gahvila.survival.Features.TeleportBlocker;
 import net.gahvila.survival.Messages.Message;
 import net.kyori.adventure.text.event.ClickEvent;
