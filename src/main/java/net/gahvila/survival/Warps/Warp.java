@@ -1,6 +1,6 @@
 package net.gahvila.survival.Warps;
 
-import net.gahvila.gahvilacore.Profiles.Prefix.Backend.Enum.PrefixType.Single;
+import net.gahvila.gahvilacore.profiles.prefix.backend.enums.prefixtype.Single;
 import org.bukkit.Location;
 import org.bukkit.Material;
 

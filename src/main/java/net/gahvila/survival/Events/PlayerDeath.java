@@ -1,7 +1,7 @@
 package net.gahvila.survival.Events;
 
 import net.gahvila.gahvilacore.GahvilaCore;
-import net.gahvila.gahvilacore.Teleport.TeleportManager;
+import net.gahvila.gahvilacore.teleport.TeleportManager;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -14,7 +14,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 import static java.lang.Long.MAX_VALUE;
-import static net.gahvila.gahvilacore.Utils.MiniMessageUtils.toMM;
+import static net.gahvila.gahvilacore.utils.MiniMessageUtils.toMM;
 
 public class PlayerDeath implements Listener {
 

@@ -21,7 +21,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
-import static net.gahvila.gahvilacore.Utils.MiniMessageUtils.toMM;
+import static net.gahvila.gahvilacore.utils.MiniMessageUtils.toMM;
 
 public class Pets implements Listener {
     public static HashMap<Player, Player> transferingPet = new HashMap<>();

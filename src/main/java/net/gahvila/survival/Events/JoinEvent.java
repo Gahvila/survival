@@ -1,6 +1,6 @@
 package net.gahvila.survival.Events;
 
-import net.gahvila.gahvilacore.Teleport.TeleportManager;
+import net.gahvila.gahvilacore.teleport.TeleportManager;
 import net.gahvila.survival.survival;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -10,7 +10,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 
-import static net.gahvila.gahvilacore.Utils.MiniMessageUtils.toMM;
+import static net.gahvila.gahvilacore.utils.MiniMessageUtils.toMM;
 
 public class JoinEvent implements Listener {
 

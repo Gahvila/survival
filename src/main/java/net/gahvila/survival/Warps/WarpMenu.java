@@ -7,7 +7,7 @@ import io.papermc.paper.registry.data.dialog.action.DialogAction;
 import io.papermc.paper.registry.data.dialog.body.DialogBody;
 import io.papermc.paper.registry.data.dialog.input.DialogInput;
 import io.papermc.paper.registry.data.dialog.type.DialogType;
-import net.gahvila.gahvilacore.Profiles.Prefix.Backend.Enum.PrefixType.Single;
+import net.gahvila.gahvilacore.profiles.prefix.backend.enums.prefixtype.Single;
 import net.gahvila.inventoryframework.adventuresupport.ComponentHolder;
 import net.gahvila.inventoryframework.gui.GuiItem;
 import net.gahvila.inventoryframework.gui.type.AnvilGui;
@@ -31,8 +31,8 @@ import java.util.*;
 
 import static java.lang.Float.MAX_VALUE;
 import static net.gahvila.gahvilacore.GahvilaCore.instance;
-import static net.gahvila.gahvilacore.Utils.MiniMessageUtils.toMM;
-import static net.gahvila.gahvilacore.Utils.MiniMessageUtils.toUndecoratedMM;
+import static net.gahvila.gahvilacore.utils.MiniMessageUtils.toMM;
+import static net.gahvila.gahvilacore.utils.MiniMessageUtils.toUndecoratedMM;
 
 public class WarpMenu {
     private final WarpManager warpManager;

@@ -2,7 +2,7 @@ package net.gahvila.survival.Warps;
 
 import dev.jorel.commandapi.CommandAPICommand;
 import dev.jorel.commandapi.arguments.*;
-import net.gahvila.gahvilacore.Profiles.Prefix.Backend.Enum.PrefixType.Single;
+import net.gahvila.gahvilacore.profiles.prefix.backend.enums.prefixtype.Single;
 import net.gahvila.survival.Features.TeleportBlocker;
 import net.gahvila.survival.Messages.Message;
 import net.gahvila.survival.Warps.WarpApplications.WarpApplication;
@@ -20,7 +20,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static java.lang.Float.MAX_VALUE;
-import static net.gahvila.gahvilacore.Utils.MiniMessageUtils.toMM;
+import static net.gahvila.gahvilacore.utils.MiniMessageUtils.toMM;
 
 public class WarpCommands {
 

@@ -3,7 +3,7 @@ package net.gahvila.survival.WeatherVote;
 import dev.jorel.commandapi.CommandAPICommand;
 import org.bukkit.Location;
 
-import static net.gahvila.gahvilacore.Utils.MiniMessageUtils.toMM;
+import static net.gahvila.gahvilacore.utils.MiniMessageUtils.toMM;
 
 public class WeatherVoteCommand {
 

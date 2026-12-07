@@ -1,8 +1,7 @@
 package net.gahvila.survival.Warps;
 
 import de.leonhard.storage.Json;
-import net.gahvila.gahvilacore.Profiles.Playtime.PlaytimeManager;
-import net.gahvila.gahvilacore.Profiles.Prefix.Backend.Enum.PrefixType.Single;
+import net.gahvila.gahvilacore.profiles.prefix.backend.enums.prefixtype.Single;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -14,12 +13,6 @@ import java.util.*;
 import static net.gahvila.survival.survival.instance;
 
 public class WarpManager {
-
-    private final PlaytimeManager playtimeManager;
-
-    public WarpManager(PlaytimeManager playtimeManager) {
-        this.playtimeManager = playtimeManager;
-    }
 
     public HashSet<Warp> warps = new HashSet<>();
 
@@ -257,18 +250,6 @@ public class WarpManager {
 
     public List<String> getOwnedWarpNames(UUID uuid){
         return warps.stream().filter(warp -> warp.getOwner().equals(uuid)).map(Warp::getName).toList();
-    }
-
-    public Integer getAllowedWarps(Player player) {
-        long playtime = playtimeManager.getPlaytime(player).join();
-        long initialWarpTime = 36000; // 10 hours in seconds
-        long timePerWarp = 270000; // 75 hours in seconds
-
-        if (playtime < initialWarpTime) {
-            return 0;
-        }
-
-        return 1 + (int) ((playtime - initialWarpTime) / timePerWarp);
     }
 
     public boolean warpExists(String warpName) {

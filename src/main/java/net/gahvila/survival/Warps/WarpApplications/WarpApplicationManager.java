@@ -1,7 +1,7 @@
 package net.gahvila.survival.Warps.WarpApplications;
 
 import de.leonhard.storage.Json;
-import net.gahvila.gahvilacore.Profiles.Prefix.Backend.Enum.PrefixType.Single;
+import net.gahvila.gahvilacore.profiles.prefix.backend.enums.prefixtype.Single;
 import net.gahvila.survival.Config.ConfigManager;
 import net.gahvila.survival.Utils.DiscordWebhook;
 import net.gahvila.survival.Warps.WarpManager;

@@ -1,7 +1,7 @@
 package net.gahvila.survival;
 
 import dev.jorel.commandapi.CommandAPICommand;
-import net.gahvila.gahvilacore.Teleport.TeleportManager;
+import net.gahvila.gahvilacore.teleport.TeleportManager;
 
 
 import static net.gahvila.survival.survival.instance;

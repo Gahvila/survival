@@ -4,8 +4,7 @@ import dev.jorel.commandapi.CommandAPI;
 import dev.jorel.commandapi.CommandAPIPaperConfig;
 import net.crashcraft.crashclaim.CrashClaim;
 import net.gahvila.gahvilacore.GahvilaCore;
-import net.gahvila.gahvilacore.Profiles.Playtime.PlaytimeManager;
-import net.gahvila.gahvilacore.Teleport.TeleportManager;
+import net.gahvila.gahvilacore.teleport.TeleportManager;
 import net.gahvila.survival.DailyRTP.DrtpCommand;
 import net.gahvila.survival.DailyRTP.DrtpManager;
 import net.gahvila.survival.DailyRTP.integration.ClaimBlockListener;
@@ -21,6 +20,8 @@ import net.gahvila.survival.Homes.HomeEvents;
 import net.gahvila.survival.Homes.HomeManager;
 import net.gahvila.survival.Homes.HomeMenu;
 import net.gahvila.survival.Pets.Pets;
+import net.gahvila.survival.SkullFinder.SkullFinderCommand;
+import net.gahvila.survival.SkullFinder.SkullFinderManager;
 import net.gahvila.survival.Warps.WarpApplications.WarpApplication;
 import net.gahvila.survival.Warps.WarpApplications.WarpApplicationManager;
 import net.gahvila.survival.Warps.WarpCommands;
@@ -46,6 +47,7 @@ public class survival extends JavaPlugin implements Listener {
     private DrtpManager drtpManager;
     private CrashClaim crashClaim;
     private HoneyFly honeyFly;
+    private SkullFinderManager skullFinderManager;
 
     @Override
     public void onEnable() {
@@ -57,10 +59,9 @@ public class survival extends JavaPlugin implements Listener {
         instance = this;
 
         pluginManager = Bukkit.getPluginManager();
-        PlaytimeManager playtimeManager = GahvilaCore.instance.getPlaytimeManager();
         homeManager = new HomeManager();
         TeleportManager teleportManager = new TeleportManager();
-        WarpManager warpManager = new WarpManager(playtimeManager);
+        WarpManager warpManager = new WarpManager();
         WarpApplicationManager warpApplicationManager = new WarpApplicationManager(warpManager);
         WarpApplication warpApplication = new WarpApplication(warpApplicationManager);
         WarpMenu warpMenu = new WarpMenu(warpManager);
@@ -110,6 +111,11 @@ public class survival extends JavaPlugin implements Listener {
         //region border
         RegionBorderVisualizer regionBorderVisualizer = new RegionBorderVisualizer(this);
         regionBorderVisualizer.enableVisualizer();
+
+        //skull finder
+        skullFinderManager = new SkullFinderManager(this);
+        new SkullFinderCommand(skullFinderManager).registerCommands();
+        registerListeners(skullFinderManager);
     }
 
     @Override
@@ -120,6 +126,9 @@ public class survival extends JavaPlugin implements Listener {
         homeManager.homes.clear();
         if (honeyFly != null) {
             honeyFly.cleanupAll();
+        }
+        if (skullFinderManager != null) {
+            skullFinderManager.cleanup();
         }
     }
 
@@ -137,6 +146,10 @@ public class survival extends JavaPlugin implements Listener {
 
     public CrashClaim getCrashClaim() {
         return crashClaim;
+    }
+
+    public SkullFinderManager getSkullFinderManager() {
+        return skullFinderManager;
     }
 
     public void setupWorlds() {
